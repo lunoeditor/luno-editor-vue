@@ -16,6 +16,13 @@
   <img src="https://img.shields.io/badge/Vue-3.4%2B-42b883.svg" alt="Vue">
 </p>
 
+<p align="center">
+  <a href="https://lunoeditor.github.io/luno-editor/"><strong>Live demo</strong></a> ·
+  <a href="./CHANGELOG.md">Changelog</a> ·
+  <a href="./CONTRIBUTING.md">Contributing</a> ·
+  <a href="./SECURITY.md">Security</a>
+</p>
+
 ---
 
 <p align="center">

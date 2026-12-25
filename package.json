@@ -1,6 +1,6 @@
 {
   "name": "luno-editor-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue 3 component and composable for luno-editor",
   "keywords": [
     "vue",
