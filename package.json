@@ -1,0 +1,54 @@
+{
+  "name": "luno-editor-vue",
+  "version": "0.1.0",
+  "description": "Vue 3 component and composable for luno-editor",
+  "keywords": [
+    "vue",
+    "vue3",
+    "vue-component",
+    "luno-editor",
+    "editor",
+    "rich-text",
+    "wysiwyg"
+  ],
+  "homepage": "https://github.com/lunoeditor/luno-editor-vue#readme",
+  "bugs": "https://github.com/lunoeditor/luno-editor-vue/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lunoeditor/luno-editor-vue.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --mode lib && tsc -p tsconfig.build.json && vite build --mode demo",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "luno-editor": "^0.1.0",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "jsdom": "^31.3.0",
+    "luno-editor": "file:../luno-editor",
+    "luno-editor-theme": "file:../luno-editor-theme",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.4"
+  }
+}

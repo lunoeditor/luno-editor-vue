@@ -1,0 +1,46 @@
+name: Publish to npm
+
+# npm trusted publishing (OIDC): no token is stored. Provenance is added automatically.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # for trusted publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: luno-editor-vue
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: luno-editor-vue
+      - uses: actions/checkout@v7
+        with:
+          repository: lunoeditor/luno-editor
+          path: luno-editor
+      - uses: actions/checkout@v7
+        with:
+          repository: lunoeditor/luno-editor-theme
+          path: luno-editor-theme
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Build luno-editor
+        working-directory: luno-editor
+        run: npm ci && npm run build
+      - name: Build luno-editor-theme
+        working-directory: luno-editor-theme
+        run: npm ci && npm run build
+      # `npm install`, not `ci`: the lockfile must follow changes in the linked repositories.
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish --access public
